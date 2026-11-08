@@ -1,0 +1,376 @@
+/* Let the application fill at least the browser's height. */
+#root {
+  min-height: 100vh;
+}
+
+/* Grid creates two columns:
+   a 220px sidebar and a workspace that takes the remaining width. */
+.app-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Flexbox stacks sidebar sections vertically. */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 12px;
+  background: #ffffff;
+  border-right: 1px solid #e5eaf4;
+}
+
+/* Style the brand link like a logo rather than a normal hyperlink. */
+.brand {
+  margin: 0 16px 40px;
+  color: #151b3b;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  text-decoration: none;
+}
+
+/* Stack navigation buttons with consistent space between them. */
+.navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Shared appearance for navigation and Settings buttons. */
+.navigation button,
+.sidebar-footer > button {
+  width: 100%;
+  padding: 13px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #151b3b;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Give feedback when the pointer is over a sidebar button. */
+.navigation button:hover,
+.sidebar-footer > button:hover {
+  background: #f0f5ff;
+}
+
+/* Highlight Tickets as the currently selected section. */
+.navigation button.active {
+  background: #e3edff;
+  color: #0866ff;
+  font-weight: 600;
+}
+
+/* Auto margin consumes available vertical space,
+   pushing the profile and Settings toward the bottom. */
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 32px;
+}
+
+/* Place the avatar and user details next to each other. */
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 8px;
+  border-top: 1px solid #e5eaf4;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #e3edff;
+  color: #0866ff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Put the role on its own line underneath the name. */
+.user-profile strong,
+.user-profile small {
+  display: block;
+}
+
+.user-profile strong {
+  font-size: 14px;
+}
+
+.user-profile small {
+  margin-top: 4px;
+  color: #66718e;
+}
+
+/* Add breathing room around the main content.
+   min-width: 0 allows this grid column to shrink properly. */
+.workspace {
+  min-width: 0;
+  padding: 24px 32px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #66718e;
+  font-size: 14px;
+}
+
+.breadcrumb strong {
+  color: #151b3b;
+}
+
+/* Place the title on the left and action buttons on the right. */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  margin: 32px 0 24px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: #66718e;
+  font-size: 18px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+/* Arrange summary metrics in a horizontal row inside a white panel. */
+.ticket-summary {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 20px 28px;
+  background: #ffffff;
+  border: 1px solid #e5eaf4;
+  border-radius: 14px;
+}
+
+/* Keep each metric's number and label aligned in a horizontal row. */
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+}
+
+/* Add a divider before every metric that follows another metric. */
+.summary-item + .summary-item {
+  border-left: 1px solid #d6deed;
+  padding-left: 32px;
+}
+
+/* Make summary numbers prominent without adding excessive line height. */
+.summary-value {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Keep metric labels readable while giving the numbers more emphasis. */
+.summary-label {
+  font-size: 16px;
+  color: #66718e;
+}
+
+/* Arrange toolbar controls in a row, wrapping when space is limited. */
+.ticket-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 24px 0;
+}
+
+/* Join the view buttons inside one rounded, outlined control. */
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid #d6deed;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Give both view buttons consistent spacing and a clean appearance. */
+.view-toggle button {
+  padding: 10px 24px;
+  border: 0;
+  background: transparent;
+  color: #151b3b;
+  cursor: pointer;
+}
+
+/* Highlight whichever view button has the "selected" class. */
+.view-toggle button.selected {
+  background: #0866ff;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Let search grow with the toolbar while fitting narrow screens. */
+.ticket-search {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  max-width: 360px;
+  padding: 11px 16px;
+  border: 1px solid #d6deed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #151b3b;
+}
+
+/* Shared styling for toolbar dropdowns. */
+.ticket-filter {
+  padding: 11px 16px;
+  border: 1px solid #d6deed;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #151b3b;
+  cursor: pointer;
+}
+
+/* Give each ticket status an equally sized column.
+   The minimum width keeps cards readable on smaller screens. */
+.ticket-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(260px, 1fr));
+  gap: 16px;
+  overflow-x: auto;
+}
+
+/* Give each status column a softly outlined container. */
+.ticket-column {
+  min-width: 0;
+  min-height: 400px;
+  padding: 12px;
+  border: 1px solid #e5eaf4;
+  border-radius: 14px;
+  background: #f0f4fc;
+}
+
+/* Place the status heading and count beside each other. */
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px 16px;
+}
+
+/* Keep status headings compact and consistent across columns. */
+.column-header h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Display the ticket count inside a small rounded badge. */
+.ticket-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e3eaf6;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Shared sizing for the two header buttons. */
+.button-primary,
+.button-secondary {
+  padding: 12px 20px;
+  border: 1px solid #0866ff;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Solid blue draws attention to the primary action. */
+.button-primary {
+  background: #0866ff;
+  color: #ffffff;
+}
+
+.button-primary:hover {
+  background: #0054dc;
+}
+
+/* The secondary action has a quieter, outlined appearance. */
+.button-secondary {
+  background: #ffffff;
+  color: #151b3b;
+}
+
+.button-secondary:hover {
+  background: #eef4ff;
+}
+
+/* Keep keyboard focus visible for accessibility. */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #0866ff;
+  outline-offset: 3px;
+}
+
+/* On narrow screens, stack the sidebar above the workspace
+   and allow navigation and header controls to wrap. */
+@media (max-width: 760px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    padding: 16px;
+    border-right: 0;
+    border-bottom: 1px solid #e5eaf4;
+  }
+
+  .brand {
+    margin: 0 0 16px;
+  }
+
+  .navigation {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .navigation button {
+    width: auto;
+  }
+
+  .sidebar-footer {
+    padding-top: 16px;
+  }
+
+  .workspace {
+    padding: 24px 20px;
+  }
+
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+  }
+}

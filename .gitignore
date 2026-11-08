@@ -33,3 +33,8 @@ terraform.rc
 .env
 .env.*
 !.env.example
+
+# Local tutorial output and editor preview settings
+terraform-plan.txt
+.phcode.json
+
