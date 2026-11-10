@@ -17,3 +17,7 @@ select,
 textarea {
   font: inherit;
 }
+/* Accessible focus styling covers forms as well as buttons. */
+button, select { cursor: pointer; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #4387f7; outline-offset: 3px; }
+body { -webkit-font-smoothing: antialiased; }
