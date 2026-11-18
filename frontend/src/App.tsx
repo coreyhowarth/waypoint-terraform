@@ -93,6 +93,7 @@ function App() {
       ticket.description,
       ticket.category,
       ticket.assignee,
+      ticket.affectedUser, // Search also finds the person who needs help.
     ]
       .join(" ")
       .toLowerCase();
@@ -143,6 +144,12 @@ function App() {
     // || '' supplies empty text if nothing was found; trim removes edge spaces.
     const title = String(data.get("title") || "").trim();
     const description = String(data.get("description") || "").trim();
+    // Read the person's name. Blank is allowed when we do not know it yet.
+    const affectedUser = String(data.get("affectedUser") || "").trim();
+    if (affectedUser.length > 100) {
+      setFormError("Please keep the affected user's name to 100 characters or fewer.");
+      return;
+    }
     // ! means "not". Empty text fails this check; return stops this function early.
     if (!title || !description) {
       setFormError("Please enter a title and description, not just spaces.");
@@ -169,6 +176,7 @@ function App() {
       // Writing title is shorthand for title: title (property name and variable match).
       title,
       description,
+      affectedUser,
       category: data.get("category") as Ticket["category"],
       priority: data.get("priority") as Ticket["priority"],
       status: data.get("status") as Status,

@@ -19,6 +19,7 @@ export function TicketList({ visible, startTicket }: Props) {
             <th>Ticket</th>
             <th>Status</th>
             <th>Priority</th>
+            <th>Affected user</th>
             <th>Assignee</th>
             <th>Due</th>
           </tr>
@@ -46,6 +47,7 @@ export function TicketList({ visible, startTicket }: Props) {
               <td>
                 <Priority value={t.priority} />
               </td>
+              <td>{t.affectedUser || "Not specified"}</td>
               <td>{t.assignee}</td>
               <td>{deadline(t)}</td>
             </tr>

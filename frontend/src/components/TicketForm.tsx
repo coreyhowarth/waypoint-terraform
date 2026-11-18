@@ -58,6 +58,21 @@ export function TicketForm({
           placeholder="Describe the issue and how we can help."
         />
       </label>
+      {/* This is the person with the issue, not the support technician.
+          defaultValue fills the field; name lets App read it when saving. */}
+      <label>
+        Affected user
+        <input
+          name="affectedUser"
+          maxLength={100}
+          defaultValue={editor.ticket?.affectedUser || ""}
+          placeholder="e.g. Alex Morgan"
+          aria-describedby="affected-user-help"
+        />
+        <span id="affected-user-help" className="form-note">
+          Who is having the issue? The assignee is the technician helping them.
+        </span>
+      </label>
       <div className="form-grid">
         <label>
           Category

@@ -7,6 +7,9 @@ export type Status = typeof statuses[number];
 export type Ticket = {
   id: string; title: string; description: string; category: typeof categories[number];
   priority: typeof priorities[number]; status: Status; assignee: string;
+  // The affected user needs help; the assignee is the technician helping them.
+  // ? allows older saved tickets to work before a name has been added.
+  affectedUser?: string;
   due: string; comments: number;
 };
 export const statusClass: Record<Status, string> = { New: 'new', 'In progress': 'progress', Waiting: 'waiting', Resolved: 'resolved' };
@@ -35,6 +38,7 @@ export function isTicket(value: unknown): value is Ticket {
   if (!value || typeof value !== 'object') return false;
   const t = value as Record<string, unknown>;
   return ['id', 'title', 'description', 'assignee', 'due'].every(k => typeof t[k] === 'string')
+    && (t.affectedUser === undefined || (typeof t.affectedUser === 'string' && t.affectedUser.length <= 100))
     && !!String(t.title).trim() && !!String(t.id).trim()
     && statuses.includes(t.status as Status)
     && priorities.includes(t.priority as Ticket['priority'])

@@ -570,3 +570,13 @@ table { border-collapse:collapse; width:100%; text-align:left; font-size:13px; }
 /* Allow the mobile navigation to scroll without widening the page. */
 .sidebar, .navigation { min-width: 0; }
 @media(max-width:760px) { .app-layout { grid-template-columns: minmax(0,1fr); } .navigation button { flex-shrink: 0; } }
+
+/* Show the person needing help separately from the technician in the footer. */
+.ticket-affected-user {
+  margin: 8px 0 12px;
+  color: #27314d;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.ticket-affected-user span { color: #66718e; }

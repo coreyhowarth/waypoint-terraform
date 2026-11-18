@@ -39,6 +39,10 @@ export function TicketCard({
         </button>
       </h3>
       <p>{ticket.description}</p>
+      {/* || supplies a label when an older ticket has no affected user yet. */}
+      <div className="ticket-affected-user">
+        <span>Affected user:</span> {ticket.affectedUser || "Not specified"}
+      </div>
       <footer className="ticket-footer">
         <span className="ticket-assignee">
           <Avatar name={ticket.assignee} small />
