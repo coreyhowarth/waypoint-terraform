@@ -2,13 +2,13 @@
 resource "aws_vpc" "backend" {
 
   # The address range available inside this network.
-  cidr_block            = "10.20.0.0/16"
+  cidr_block = "10.20.0.0/16"
 
   # Allow resources to resolve DNS names into IP addresses. 
-  enable_dns_support    = true
+  enable_dns_support = true
 
   # Enable DNS hostname support in this network.
-  enable_dns_hostnames  = true
+  enable_dns_hostnames = true
 
   # Labels that make the network easy to identify in AWS.
   tags = {
@@ -27,13 +27,13 @@ data "aws_availability_zones" "available" {
 resource "aws_subnet" "database_a" {
 
   # Place this subnet inside the VPC we defined earlier. 
-  vpc_id                  = aws_vpc.backend.id
+  vpc_id = aws_vpc.backend.id
 
   # Give this subnet a smaller address range within the VPC. 
-  cidr_block              = "10.20.1.0/24"
+  cidr_block = "10.20.1.0/24"
 
   # Place it in the first available Availability Zone.
-  availability_zone       = data.aws_availability_zones.available.names[0]
+  availability_zone = data.aws_availability_zones.available.names[0]
 
   # Do not automastically assign public IPv4 addresses to new instances. 
   map_public_ip_on_launch = false
@@ -50,13 +50,13 @@ resource "aws_subnet" "database_a" {
 resource "aws_subnet" "database_b" {
 
   # Use the same VPC as the first subnet. 
-  vpc_id                  = aws_vpc.backend.id
+  vpc_id = aws_vpc.backend.id
 
   # Use a different address range so the two subnets do not overlap. 
-  cidr_block              = "10.20.2.0/24"
+  cidr_block = "10.20.2.0/24"
 
   # Select the second available Availability Zone. 
-  availability_zone       = data.aws_availability_zones.available.names[1]
+  availability_zone = data.aws_availability_zones.available.names[1]
 
   # Do not automatically assign public IPv4 addresses to new instances. 
   map_public_ip_on_launch = false
@@ -65,7 +65,7 @@ resource "aws_subnet" "database_b" {
   tags = {
     Name        = "waypoint-servicedesk-dev-database-b"
     Project     = "Waypoint ServiceDesk"
-    Environment = "Dev"
+    Environment = "dev"
   }
 }
 
@@ -87,10 +87,18 @@ resource "aws_route_table" "database" {
 
 # Make the first database subnet use our private route table. 
 resource "aws_route_table_association" "database_a" {
-  
+
   # The subnet whose traffic we want to route.
   subnet_id = aws_subnet.database_a.id
 
   # The route table that this subnet will use. 
+  route_table_id = aws_route_table.database.id
+}
+
+# Make the second database subnet use the same private route table
+resource "aws_route_table_association" "database_b" {
+
+  subnet_id = aws_subnet.database_b.id
+
   route_table_id = aws_route_table.database.id
 }
