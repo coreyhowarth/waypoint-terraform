@@ -1,0 +1,7 @@
+{
+    "editor.fontSize": 15,
+    "editor.lineHeight": 23,
+    "editor.minimap.enabled": false,
+    "editor.renderLineHighlight": "gutter",
+    "workbench.tree.indent": 16
+}
